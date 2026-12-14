@@ -377,29 +377,6 @@ input[type="range"]:focus-visible {
   color: var(--color-paper);
 }
 
-.stats-band {
-  background: var(--color-carbon);
-  border-bottom: 1px solid var(--color-line-dark);
-  display: grid;
-  gap: 1px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 0 auto;
-  max-width: none;
-  padding: 24px max(24px, calc((100% - var(--page-max)) / 2 + 24px));
-}
-
-.stat-item {
-  border-left: 1px solid var(--color-line-dark);
-  min-width: 0;
-  padding: 8px 22px;
-}
-
-.stat-item:first-child {
-  border-left: 0;
-}
-
-.stat-item span,
-.capability-card span,
 .system-row span,
 .session-card span {
   color: var(--color-slate);
@@ -409,31 +386,6 @@ input[type="range"]:focus-visible {
   letter-spacing: 0.01em;
   margin-bottom: 8px;
   text-transform: uppercase;
-}
-
-.stat-item strong {
-  color: var(--color-paper);
-  display: block;
-  font-size: clamp(22px, 2.35vw, 34px);
-  font-weight: 300;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
-  max-width: 12ch;
-}
-
-.trust-strip {
-  align-items: center;
-  background: var(--color-carbon);
-  color: rgba(255, 255, 255, 0.58);
-  display: flex;
-  flex-wrap: wrap;
-  font-size: 14px;
-  gap: 18px 60px;
-  justify-content: center;
-  margin: 0 auto;
-  max-width: none;
-  padding: 28px max(24px, calc((100% - var(--page-max)) / 2 + 24px)) 64px;
-  text-transform: lowercase;
 }
 
 .section {
@@ -446,13 +398,8 @@ input[type="range"]:focus-visible {
   max-width: var(--page-max);
 }
 
-.dark-section,
-.proof-section {
+.dark-section {
   background: var(--color-carbon);
-}
-
-.proof-section {
-  padding-top: 0;
 }
 
 .paper-section,
@@ -483,10 +430,7 @@ input[type="range"]:focus-visible {
 
 .section-head p:not(.section-label),
 .launch-copy > p:not(.section-label),
-.showcase-copy > p:not(.section-label),
-.feature-item p,
 .capability-card p,
-.proof-card p,
 .setup-steps p,
 .session-card p {
   color: var(--color-slate);
@@ -501,36 +445,11 @@ input[type="range"]:focus-visible {
   text-wrap: pretty;
 }
 
-.proof-grid {
-  display: grid;
-  gap: 10px;
-  grid-template-columns: 1.35fr 1fr 1fr;
-}
-
-.proof-card {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0)), var(--color-card-dark);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-card);
-  min-height: 190px;
-  padding: 20px;
-  transition: background var(--motion-base) ease, border-color var(--motion-base) ease;
-}
-
-.proof-card:first-child {
-  grid-row: span 2;
-}
-
-.proof-card:nth-child(4) {
-  grid-column: span 2;
-}
-
-.proof-card:hover,
 .system-row div:hover {
   background-color: var(--color-card-dark-hover);
   border-color: rgba(255, 255, 255, 0.16);
 }
 
-.proof-card span,
 .setup-steps span {
   color: var(--color-sprout);
   display: block;
@@ -541,40 +460,13 @@ input[type="range"]:focus-visible {
   text-transform: uppercase;
 }
 
-.feature-columns {
-  display: grid;
-  gap: 10px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-bottom: 48px;
-}
-
-.feature-item {
-  min-width: 0;
-  padding: 4px 18px 4px 0;
-}
-
-.feature-icon {
-  color: var(--color-paper);
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  margin-bottom: 16px;
-}
-
-.feature-item h3,
-.capability-card h3,
-.proof-card h3,
-.showcase-copy h3 {
+.capability-card h3 {
   color: inherit;
   font-size: 16px;
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.35;
   margin: 0 0 8px;
-}
-
-.proof-card h3 {
-  color: var(--color-paper);
 }
 
 .showcase-card {
@@ -598,7 +490,7 @@ input[type="range"]:focus-visible {
   padding: clamp(12px, 3vw, 36px);
 }
 
-.showcase-copy h3 {
+.showcase-copy h2 {
   font-family: var(--font-serif);
   font-size: clamp(30px, 4vw, 48px);
   font-weight: 300;
@@ -607,15 +499,8 @@ input[type="range"]:focus-visible {
   margin: 0;
 }
 
-.showcase-copy .section-label,
-.showcase-copy > p:not(.section-label),
 .session-card span {
   color: var(--color-stone);
-}
-
-.showcase-copy .section-label::before {
-  background: var(--color-ember);
-  box-shadow: 0 0 8px rgba(254, 44, 2, 0.3);
 }
 
 .button-ghost-dark {
@@ -1041,15 +926,14 @@ input[type="range"]:focus-visible {
 
 .paper-section .section-label,
 .paper-section .section-head p,
-.paper-section .capability-card p,
-.paper-section .capability-card span {
+.paper-section .capability-card p {
   color: var(--color-stone);
 }
 
 .capability-grid {
   display: grid;
   gap: 12px;
-  grid-template-columns: 1.15fr 0.9fr 0.95fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .capability-card {
@@ -1057,14 +941,8 @@ input[type="range"]:focus-visible {
   border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: var(--radius-card);
   color: var(--color-obsidian);
-  min-height: 230px;
   padding: 20px;
   transition: border-color var(--motion-base) ease, transform var(--motion-base) ease;
-}
-
-.capability-card:first-child,
-.capability-card:nth-child(4) {
-  grid-column: span 2;
 }
 
 .capability-card:hover {
@@ -1229,36 +1107,10 @@ input[type="range"]:focus-visible {
 }
 
 @media (max-width: 980px) {
-  .stats-band,
-  .feature-columns,
   .showcase-card,
   .system-row,
   .launch-section {
     grid-template-columns: 1fr;
-  }
-
-  .stat-item,
-  .stat-item:first-child {
-    border-left: 0;
-    border-top: 1px solid var(--color-line-dark);
-    padding: 18px 0;
-  }
-
-  .stat-item:first-child {
-    border-top: 0;
-  }
-
-  .capability-grid,
-  .proof-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .capability-card:first-child,
-  .capability-card:nth-child(4),
-  .proof-card:first-child,
-  .proof-card:nth-child(4) {
-    grid-column: auto;
-    grid-row: auto;
   }
 
   .launch-section {
@@ -1322,8 +1174,6 @@ input[type="range"]:focus-visible {
   }
 
   .section,
-  .stats-band,
-  .trust-strip,
   .launch-section {
     padding-left: 16px;
     padding-right: 16px;
@@ -1332,11 +1182,6 @@ input[type="range"]:focus-visible {
   .section {
     padding-bottom: 56px;
     padding-top: 56px;
-  }
-
-  .trust-strip {
-    justify-content: flex-start;
-    padding-bottom: 48px;
   }
 
   .section-head h2,
@@ -1357,7 +1202,6 @@ input[type="range"]:focus-visible {
     border-radius: 10px;
     justify-self: center;
     max-width: 560px;
-    order: -1;
   }
 
   .session-card {
@@ -1365,14 +1209,11 @@ input[type="range"]:focus-visible {
     grid-template-columns: 64px minmax(0, 1fr);
   }
 
-  .capability-grid,
-  .proof-grid {
+  .capability-grid {
     grid-template-columns: 1fr;
   }
 
-  .system-row div,
-  .capability-card,
-  .proof-card {
+  .system-row div {
     min-height: auto;
   }
 

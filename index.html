@@ -70,90 +70,10 @@
         </div>
       </section>
 
-      <section class="stats-band" aria-label="Коротко о Васе" data-i18n-aria-label="statsAria">
-        <div class="stat-item">
-          <span data-i18n="statOneLabel">ОТ СЛОВ К ДЕЛУ</span>
-          <strong data-i18n="statOneValue">Слышит, понимает, выполняет, отвечает</strong>
-        </div>
-        <div class="stat-item">
-          <span data-i18n="statTwoLabel">РАБОТАЕТ ЛОКАЛЬНО</span>
-          <strong data-i18n="statTwoValue">Данные и память остаются у вас</strong>
-        </div>
-        <div class="stat-item">
-          <span data-i18n="statThreeLabel">МОЖНО РАСШИРЯТЬ</span>
-          <strong data-i18n="statThreeValue">Подключайте нужные сервисы через API</strong>
-        </div>
-      </section>
-
-      <section class="trust-strip" aria-label="Что есть у Васи" data-i18n-aria-label="trustAria">
-        <span data-i18n="trustVoice">голосовые команды</span>
-        <span data-i18n="trustMemory">локальная память</span>
-        <span data-i18n="trustDesktop">приложение для компьютера</span>
-        <span>obsidian</span>
-        <span>notion</span>
-        <span>github</span>
-      </section>
-
-      <section class="section proof-section" aria-labelledby="proof-title">
-        <div class="section-head">
-          <p class="section-label" data-i18n="proofLabel">Что уже работает</p>
-          <h2 id="proof-title" data-i18n="proofTitle">Уже помогает в реальных задачах</h2>
-        </div>
-        <div class="proof-grid">
-          <article class="proof-card">
-            <span data-i18n="proofOneStatus">работает</span>
-            <h3 data-i18n="proofOneTitle">Слышит и отвечает</h3>
-            <p data-i18n="proofOneBody">Распознаёт речь, понимает просьбу, выполняет команду и отвечает голосом.</p>
-          </article>
-          <article class="proof-card">
-            <span data-i18n="proofTwoStatus">готово</span>
-            <h3 data-i18n="proofTwoTitle">Проверяет себя перед запуском</h3>
-            <p data-i18n="proofTwoBody">Заранее сообщает, всё ли готово: Python, модель, голос, хранилище и подключённые сервисы.</p>
-          </article>
-          <article class="proof-card">
-            <span data-i18n="proofThreeStatus">развивается</span>
-            <h3 data-i18n="proofThreeTitle">Помнит важное</h3>
-            <p data-i18n="proofThreeBody">Ищет по локальной памяти, показывает недавние записи и открывает найденные файлы и ссылки.</p>
-          </article>
-          <article class="proof-card">
-            <span data-i18n="proofFourStatus">доступно</span>
-            <h3 data-i18n="proofFourTitle">Готов к новым интерфейсам</h3>
-            <p data-i18n="proofFourBody">Через FastAPI к Васе можно подключать другие приложения, не меняя его основную логику.</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="product" class="section dark-section" aria-labelledby="product-title">
-        <div class="section-head">
-          <p class="section-label" data-i18n="productLabel">О Васе</p>
-          <h2 id="product-title" data-i18n="productTitle">Не просто чат. Помощник, который умеет действовать</h2>
-          <p data-i18n="productBody">Попросите Васю создать задачу, добавить встречу, сохранить заметку или найти информацию. Для удаления и очистки памяти он попросит подтверждение.</p>
-        </div>
-
-        <div class="feature-columns">
-          <article class="feature-item">
-            <span class="feature-icon">01</span>
-            <h3 data-i18n="featureOneTitle">Понимает голосовые команды</h3>
-            <p data-i18n="featureOneBody">Запускается по горячей клавише, распознаёт речь и отвечает голосом.</p>
-          </article>
-          <article class="feature-item">
-            <span class="feature-icon">02</span>
-            <h3 data-i18n="featureTwoTitle">Помнит контекст</h3>
-            <p data-i18n="featureTwoBody">Хранит заметки и историю локально, помогает быстро вернуться к нужной информации.</p>
-          </article>
-          <article class="feature-item">
-            <span class="feature-icon">03</span>
-            <h3 data-i18n="featureThreeTitle">Работает с вашими сервисами</h3>
-            <p data-i18n="featureThreeBody">Подключается к Obsidian, Notion, GitHub и календарю, сохраняя понятные границы между сервисами.</p>
-          </article>
-        </div>
-
+      <section id="product" class="section dark-section" aria-labelledby="showcase-title">
         <article class="showcase-card">
           <div class="showcase-copy">
-            <p class="section-label" data-i18n="showcaseLabel">Пример</p>
-            <h3 data-i18n="showcaseTitle">Попросите. Проверьте. Готово</h3>
-            <p data-i18n="showcaseBody">Вася показывает, что понял, какое действие выполнит и что сохранил в памяти.</p>
-            <a class="button button-ghost-dark" href="#capabilities" data-i18n="showcaseCta">Что умеет Вася</a>
+            <h2 id="showcase-title" data-i18n="showcaseTitle">Как Вася добавляет встречу</h2>
             <div class="showcase-flow" aria-label="Пример того, как Вася выполняет команду" data-i18n-aria-label="showcaseAria">
               <div class="session-card is-live">
                 <span data-i18n="sessionInputLabel">Вы сказали</span>
@@ -168,6 +88,7 @@
                 <p data-i18n="sessionReply">Готово. Я добавил событие и поставил напоминание.</p>
               </div>
             </div>
+            <a class="button button-ghost-dark" href="#capabilities" data-i18n="showcaseCta">Что умеет Вася</a>
           </div>
           <figure class="showcase-visual" data-lofi-player>
             <img
@@ -222,30 +143,25 @@
 
       <section id="capabilities" class="section paper-section" aria-labelledby="capabilities-title">
         <div class="section-head">
-          <p class="section-label" data-i18n="capabilitiesLabel">Что умеет</p>
-          <h2 id="capabilities-title" data-i18n="capabilitiesTitle">Вася помогает в повседневной работе</h2>
+          <h2 id="capabilities-title" data-i18n="capabilitiesTitle">Что умеет Вася</h2>
         </div>
 
         <div class="capability-grid">
           <article class="capability-card">
-            <span>01</span>
-            <h3 data-i18n="capOneTitle">Начать день собранно</h3>
+            <h3 data-i18n="capOneTitle">Утренний обзор</h3>
             <p data-i18n="capOneBody">Собирает утренний обзор, напоминает о делах и помогает не потерять задачи на день.</p>
           </article>
           <article class="capability-card">
-            <span>02</span>
-            <h3 data-i18n="capTwoTitle">Всегда рядом</h3>
-            <p data-i18n="capTwoBody">Живёт в меню и небольшом виджете, запускается по горячей клавише или клику.</p>
+            <h3 data-i18n="capTwoTitle">Голосовое управление</h3>
+            <p data-i18n="capTwoBody">Вызовите Васю горячей клавишей или из меню. Он распознает команду и ответит голосом.</p>
           </article>
           <article class="capability-card">
-            <span>03</span>
-            <h3 data-i18n="capThreeTitle">Помнить важное</h3>
-            <p data-i18n="capThreeBody">Находит записи, показывает последние изменения и открывает нужные файлы и ссылки.</p>
+            <h3 data-i18n="capThreeTitle">Локальная память</h3>
+            <p data-i18n="capThreeBody">Вася хранит заметки и историю на вашем компьютере, находит записи и открывает нужные файлы и ссылки. Очистка памяти требует подтверждения.</p>
           </article>
           <article class="capability-card">
-            <span>04</span>
-            <h3 data-i18n="capFourTitle">Беречь ваши данные</h3>
-            <p data-i18n="capFourBody">Хранит основную информацию локально, защищает API и скрывает чувствительные данные в журналах.</p>
+            <h3 data-i18n="capFourTitle">Сервисы и API</h3>
+            <p data-i18n="capFourBody">Подключите календарь, Obsidian, Notion или GitHub. Другие приложения могут обращаться к Васе через FastAPI.</p>
           </article>
         </div>
       </section>
@@ -268,8 +184,7 @@
 
       <section id="launch" class="section launch-section" aria-labelledby="launch-title">
         <div class="launch-copy">
-          <p class="section-label" data-i18n="launchLabel">Как запустить</p>
-          <h2 id="launch-title" data-i18n="launchTitle">Пара шагов, и Вася ответит на все вопросы</h2>
+          <h2 id="launch-title" data-i18n="launchTitle">Как запустить Васю на macOS</h2>
           <p data-i18n="launchBody">Подготовьте окружение, проверьте зависимости и получите первый ответ. Скрипты подскажут, если чего-то не хватает.</p>
           <div class="setup-steps" aria-label="Как запустить Васю локально" data-i18n-aria-label="setupStepsAria">
             <article>
