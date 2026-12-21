@@ -1307,3 +1307,11 @@ input[type="range"]:focus-visible {
   .showcase-window-view::before,
   .showcase-window-view span { animation: none; }
 }
+
+.beta-downloads { display: grid; gap: 12px; margin: 24px 0; }
+.beta-downloads .button { background: var(--color-obsidian); color: var(--color-paper); text-align: center; }
+.beta-downloads .button:is(:hover, :focus-visible) { background: #9d260f; }
+.beta-links { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 20px; }
+.beta-links a { color: #9d260f; text-decoration: underline; text-underline-offset: 4px; }
+.launch-copy .terminal-block { margin-top: 24px; }
+.launch-copy { min-width: 0; }
