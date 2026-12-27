@@ -6,7 +6,7 @@
     <title>Vasya AI: локальный голосовой помощник</title>
     <meta
       name="description"
-      content="Vasya AI помогает голосом управлять задачами, встречами, заметками и памятью. Работает локально и оставляет данные под вашим контролем."
+      content="Вася распознаёт речь на компьютере, ведёт список задач, сохраняет заметки и ищет записи в локальной памяти."
     />
     <link rel="canonical" href="https://xelvhk.github.io/vasya_ai_landing/" />
     <link rel="alternate" hreflang="ru" href="https://xelvhk.github.io/vasya_ai_landing/?lang=ru" />
@@ -15,11 +15,11 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://xelvhk.github.io/vasya_ai_landing/" />
     <meta property="og:title" content="Vasya AI: локальный голосовой помощник" />
-    <meta property="og:description" content="Vasya AI помогает голосом управлять задачами, встречами, заметками и памятью. Работает локально и оставляет данные под вашим контролем." />
+    <meta property="og:description" content="Вася распознаёт речь на компьютере, ведёт список задач, сохраняет заметки и ищет записи в локальной памяти." />
     <meta property="og:image" content="https://xelvhk.github.io/vasya_ai_landing/assets/vasya-hero-pixel-social.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Vasya AI: локальный голосовой помощник" />
-    <meta name="twitter:description" content="Vasya AI помогает голосом управлять задачами, встречами, заметками и памятью. Работает локально и оставляет данные под вашим контролем." />
+    <meta name="twitter:description" content="Вася распознаёт речь на компьютере, ведёт список задач, сохраняет заметки и ищет записи в локальной памяти." />
     <meta name="twitter:image" content="https://xelvhk.github.io/vasya_ai_landing/assets/vasya-hero-pixel-social.jpg" />
     <link rel="preload" href="assets/vasya-hero-pixel-desktop.webp" as="image" type="image/webp" media="(min-width: 761px)" />
     <link rel="preload" href="assets/vasya-hero-pixel-mobile.webp" as="image" type="image/webp" media="(max-width: 760px)" />
@@ -27,272 +27,103 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Geist+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body id="top">
     <a class="skip-link" href="#main-content" data-i18n="skipToContent">Перейти к содержанию</a>
-    <header class="site-header" data-site-header>
+    <header class="site-header">
       <a class="brand" href="#top" aria-label="Vasya AI home" data-i18n-aria-label="brandHome">
-        <span class="brand-mark" aria-hidden="true">V</span>
-        <span class="brand-copy">Vasya AI</span>
+        Vasya AI
       </a>
       <nav class="nav-links" aria-label="Основная навигация" data-i18n-aria-label="mainNav">
-        <a href="#product" data-i18n="navProduct">О Васе</a>
-        <a href="#capabilities" data-i18n="navCapabilities">Что умеет</a>
-        <a href="#system" data-i18n="navSystem">Как устроен</a>
-        <a href="#launch" data-i18n="navLaunch">Как запустить</a>
+        <a href="#capabilities" data-i18n="navCapabilities">Возможности</a>
+        <a href="#system" data-i18n="navSystem">Данные</a>
+        <a href="#launch" data-i18n="navLaunch">Установка</a>
       </nav>
-      <div class="header-actions">
-        <div class="language-switch" role="group" aria-label="Выбор языка" data-i18n-aria-label="languageSwitch">
-          <button class="language-option is-active" type="button" data-language-option="ru" aria-pressed="true">RU</button>
-          <button class="language-option" type="button" data-language-option="en" aria-pressed="false">EN</button>
-        </div>
-        <a class="nav-link-ghost" href="https://github.com/xelvhk/vasya_ai" target="_blank" rel="noreferrer" data-i18n="navGithub">GitHub</a>
-        <a class="nav-cta" href="#launch" data-i18n="navCta">Запустить Васю</a>
+      <div class="language-switch" role="group" aria-label="Выбор языка" data-i18n-aria-label="languageSwitch">
+        <button lang="ru" type="button" data-language-option="ru" aria-pressed="true">Русский</button>
+        <button lang="en" type="button" data-language-option="en" aria-pressed="false">English</button>
       </div>
     </header>
 
     <main id="main-content" tabindex="-1">
-      <section class="hero-section" aria-labelledby="hero-title">
-        <div class="hero-media" aria-hidden="true"></div>
-        <div class="hero-overlay"></div>
+      <section id="product" class="hero-section" aria-labelledby="hero-title">
         <div class="hero-content">
-          <p class="status-badge" data-i18n="heroBadge">локальный голосовой помощник</p>
           <h1 id="hero-title">Vasya AI</h1>
-          <p class="hero-lede" data-i18n="heroLede">Скажите, что нужно сделать. Вася добавит встречу, сохранит заметку, найдёт нужное и ответит голосом.</p>
+          <p data-i18n="heroLede">Голосовой помощник для компьютера. Попросите Васю записать задачу, найти заметку или прочитать план на день.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#launch" data-i18n="heroPrimary">Запустить Васю</a>
-            <a class="button button-outline" href="https://github.com/xelvhk/vasya_ai" target="_blank" rel="noreferrer" data-i18n="heroGithub">GitHub</a>
+            <a class="button" href="#launch" data-i18n="heroPrimary">Как установить на macOS</a>
+            <a href="https://github.com/xelvhk/vasya_ai">GitHub</a>
           </div>
         </div>
       </section>
 
-      <section class="stats-band" aria-label="Коротко о Васе" data-i18n-aria-label="statsAria">
-        <div class="stat-item">
-          <span data-i18n="statOneLabel">ОТ СЛОВ К ДЕЛУ</span>
-          <strong data-i18n="statOneValue">Слышит, понимает, выполняет, отвечает</strong>
+      <section id="capabilities" class="section" aria-labelledby="capabilities-title">
+        <div>
+          <h2 id="capabilities-title" data-i18n="capabilitiesTitle">Что умеет Вася</h2>
+          <p data-i18n="commands">Нажмите горячую клавишу и скажите команду. Её можно и напечатать.</p>
+          <dl>
+            <dt data-i18n="task">«Добавь задачу купить билеты»</dt>
+            <dd data-i18n="taskBody">Вася добавит «Купить билеты» в список задач.</dd>
+            <dt data-i18n="brief">«Что у меня сегодня?»</dt>
+            <dd data-i18n="briefBody">В утренней сводке Вася перечислит встречи и задачи на день.</dd>
+            <dt data-i18n="memory">«Найди заметки про поездку»</dt>
+            <dd data-i18n="memoryBody">Вася поищет записи в локальной памяти и покажет совпадения.</dd>
+          </dl>
         </div>
-        <div class="stat-item">
-          <span data-i18n="statTwoLabel">РАБОТАЕТ ЛОКАЛЬНО</span>
-          <strong data-i18n="statTwoValue">Данные и память остаются у вас</strong>
-        </div>
-        <div class="stat-item">
-          <span data-i18n="statThreeLabel">МОЖНО РАСШИРЯТЬ</span>
-          <strong data-i18n="statThreeValue">Подключайте нужные сервисы через API</strong>
-        </div>
-      </section>
-
-      <section class="trust-strip" aria-label="Что есть у Васи" data-i18n-aria-label="trustAria">
-        <span data-i18n="trustVoice">голосовые команды</span>
-        <span data-i18n="trustMemory">локальная память</span>
-        <span data-i18n="trustDesktop">приложение для компьютера</span>
-        <span>obsidian</span>
-        <span>notion</span>
-        <span>github</span>
-      </section>
-
-      <section class="section proof-section" aria-labelledby="proof-title">
-        <div class="section-head">
-          <p class="section-label" data-i18n="proofLabel">Что уже работает</p>
-          <h2 id="proof-title" data-i18n="proofTitle">Уже помогает в реальных задачах</h2>
-        </div>
-        <div class="proof-grid">
-          <article class="proof-card">
-            <span data-i18n="proofOneStatus">работает</span>
-            <h3 data-i18n="proofOneTitle">Слышит и отвечает</h3>
-            <p data-i18n="proofOneBody">Распознаёт речь, понимает просьбу, выполняет команду и отвечает голосом.</p>
-          </article>
-          <article class="proof-card">
-            <span data-i18n="proofTwoStatus">готово</span>
-            <h3 data-i18n="proofTwoTitle">Проверяет себя перед запуском</h3>
-            <p data-i18n="proofTwoBody">Заранее сообщает, всё ли готово: Python, модель, голос, хранилище и подключённые сервисы.</p>
-          </article>
-          <article class="proof-card">
-            <span data-i18n="proofThreeStatus">развивается</span>
-            <h3 data-i18n="proofThreeTitle">Помнит важное</h3>
-            <p data-i18n="proofThreeBody">Ищет по локальной памяти, показывает недавние записи и открывает найденные файлы и ссылки.</p>
-          </article>
-          <article class="proof-card">
-            <span data-i18n="proofFourStatus">доступно</span>
-            <h3 data-i18n="proofFourTitle">Готов к новым интерфейсам</h3>
-            <p data-i18n="proofFourBody">Через FastAPI к Васе можно подключать другие приложения, не меняя его основную логику.</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="product" class="section dark-section" aria-labelledby="product-title">
-        <div class="section-head">
-          <p class="section-label" data-i18n="productLabel">О Васе</p>
-          <h2 id="product-title" data-i18n="productTitle">Не просто чат. Помощник, который умеет действовать</h2>
-          <p data-i18n="productBody">Попросите Васю создать задачу, добавить встречу, сохранить заметку или найти информацию. Для удаления и очистки памяти он попросит подтверждение.</p>
-        </div>
-
-        <div class="feature-columns">
-          <article class="feature-item">
-            <span class="feature-icon">01</span>
-            <h3 data-i18n="featureOneTitle">Понимает голосовые команды</h3>
-            <p data-i18n="featureOneBody">Запускается по горячей клавише, распознаёт речь и отвечает голосом.</p>
-          </article>
-          <article class="feature-item">
-            <span class="feature-icon">02</span>
-            <h3 data-i18n="featureTwoTitle">Помнит контекст</h3>
-            <p data-i18n="featureTwoBody">Хранит заметки и историю локально, помогает быстро вернуться к нужной информации.</p>
-          </article>
-          <article class="feature-item">
-            <span class="feature-icon">03</span>
-            <h3 data-i18n="featureThreeTitle">Работает с вашими сервисами</h3>
-            <p data-i18n="featureThreeBody">Подключается к Obsidian, Notion, GitHub и календарю, сохраняя понятные границы между сервисами.</p>
-          </article>
-        </div>
-
-        <article class="showcase-card">
-          <div class="showcase-copy">
-            <p class="section-label" data-i18n="showcaseLabel">Пример</p>
-            <h3 data-i18n="showcaseTitle">Попросите. Проверьте. Готово</h3>
-            <p data-i18n="showcaseBody">Вася показывает, что понял, какое действие выполнит и что сохранил в памяти.</p>
-            <a class="button button-ghost-dark" href="#capabilities" data-i18n="showcaseCta">Что умеет Вася</a>
-            <div class="showcase-flow" aria-label="Пример того, как Вася выполняет команду" data-i18n-aria-label="showcaseAria">
-              <div class="session-card is-live">
-                <span data-i18n="sessionInputLabel">Вы сказали</span>
-                <p data-i18n="sessionInput">Добавь встречу с Сашей завтра в 18:00 и напомни за час.</p>
-              </div>
-              <div class="session-card">
-                <span data-i18n="sessionRouteLabel">Вася делает</span>
-                <p data-i18n="sessionRoute">Создать встречу, поставить напоминание и сохранить запись.</p>
-              </div>
-              <div class="session-card">
-                <span data-i18n="sessionReplyLabel">Вася отвечает</span>
-                <p data-i18n="sessionReply">Готово. Я добавил событие и поставил напоминание.</p>
-              </div>
+        <figure class="showcase-visual" data-lofi-player>
+          <img
+            class="showcase-art"
+            src="assets/vasya-showcase-pixel.webp"
+            width="1122"
+            height="1402"
+            loading="lazy"
+            decoding="async"
+            alt="Пиксельный помощник Вася работает за ноутбуком"
+            data-i18n-alt="showcaseImageAlt"
+          />
+          <figcaption class="lofi-console">
+            <strong data-i18n="lofiTitle">Фоновая музыка</strong>
+            <div class="lofi-controls">
+              <button class="lofi-toggle" type="button" aria-label="Включить звук для фокуса" aria-pressed="false" data-lofi-toggle>
+                <svg class="lofi-icon lofi-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z" /></svg>
+                <svg class="lofi-icon lofi-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
+              </button>
+              <label class="visually-hidden" for="lofi-volume" data-i18n="lofiVolumeLabel">Громкость звука</label>
+              <input id="lofi-volume" class="lofi-volume" type="range" min="0" max="1" step="0.05" value="0.32" data-lofi-volume />
             </div>
-          </div>
-          <figure class="showcase-visual" data-lofi-player>
-            <img
-              class="showcase-art"
-              src="assets/vasya-showcase-pixel.webp"
-              width="1122"
-              height="1402"
-              loading="lazy"
-              decoding="async"
-              alt="Пиксельный помощник Вася работает за ноутбуком"
-              data-i18n-alt="showcaseImageAlt"
-            />
-            <div class="showcase-window-view" aria-hidden="true">
-              <span class="window-star"></span>
-              <span class="window-star"></span>
-              <span class="window-star"></span>
-              <span class="window-star"></span>
-              <span class="window-star"></span>
-              <span class="window-light"></span>
-              <span class="window-light"></span>
-              <span class="window-light"></span>
-              <span class="window-cloud"></span>
-              <span class="window-cloud"></span>
-              <span class="window-comet"></span>
+            <div class="lofi-modes" role="group" aria-label="Выбор звука для фокуса" data-i18n-aria-label="lofiModeGroup">
+              <button type="button" aria-pressed="true" data-lofi-mode="warm" data-i18n="lofiModeWarm">Тёплый</button>
+              <button type="button" aria-pressed="false" data-lofi-mode="rain" data-i18n="lofiModeRain">Дождь</button>
+              <button type="button" aria-pressed="false" data-lofi-mode="night" data-i18n="lofiModeNight">Ночь</button>
+              <button type="button" aria-pressed="false" data-lofi-mode="pulse" data-i18n="lofiModePulse">Пульс</button>
+              <button type="button" aria-pressed="false" data-lofi-mode="mix" data-i18n="lofiModeMix">Микс</button>
             </div>
-            <figcaption class="lofi-console">
-              <div class="lofi-copy">
-                <span data-i18n="lofiEyebrow">lo-fi режим</span>
-                <strong data-i18n="lofiTitle">Фокус с Васей</strong>
-              </div>
-              <div class="lofi-controls">
-                <button class="lofi-toggle" type="button" aria-label="Включить звук для фокуса" aria-pressed="false" data-lofi-toggle>
-                  <svg class="lofi-icon lofi-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z" /></svg>
-                  <svg class="lofi-icon lofi-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
-                </button>
-                <span class="lofi-level" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                <label class="visually-hidden" for="lofi-volume" data-i18n="lofiVolumeLabel">Громкость звука</label>
-                <input id="lofi-volume" class="lofi-volume" type="range" min="0" max="1" step="0.05" value="0.32" aria-label="Громкость звука" data-i18n-aria-label="lofiVolumeLabel" data-lofi-volume />
-              </div>
-              <div class="lofi-modes" role="group" aria-label="Выбор звука для фокуса" data-i18n-aria-label="lofiModeGroup">
-                <button class="is-active" type="button" aria-pressed="true" data-lofi-mode="warm" data-i18n="lofiModeWarm">Тёплый</button>
-                <button type="button" aria-pressed="false" data-lofi-mode="rain" data-i18n="lofiModeRain">Дождь</button>
-                <button type="button" aria-pressed="false" data-lofi-mode="night" data-i18n="lofiModeNight">Ночь</button>
-                <button type="button" aria-pressed="false" data-lofi-mode="pulse" data-i18n="lofiModePulse">Пульс</button>
-                <button type="button" aria-pressed="false" data-lofi-mode="mix" data-i18n="lofiModeMix">Микс</button>
-              </div>
-              <span class="lofi-status" aria-live="polite" data-lofi-status>Звук выключен</span>
-            </figcaption>
-          </figure>
-        </article>
+            <span class="lofi-status" aria-live="polite" data-lofi-status>Звук выключен</span>
+          </figcaption>
+        </figure>
       </section>
 
-      <section id="capabilities" class="section paper-section" aria-labelledby="capabilities-title">
-        <div class="section-head">
-          <p class="section-label" data-i18n="capabilitiesLabel">Что умеет</p>
-          <h2 id="capabilities-title" data-i18n="capabilitiesTitle">Вася помогает в повседневной работе</h2>
-        </div>
-
-        <div class="capability-grid">
-          <article class="capability-card">
-            <span>01</span>
-            <h3 data-i18n="capOneTitle">Начать день собранно</h3>
-            <p data-i18n="capOneBody">Собирает утренний обзор, напоминает о делах и помогает не потерять задачи на день.</p>
-          </article>
-          <article class="capability-card">
-            <span>02</span>
-            <h3 data-i18n="capTwoTitle">Всегда рядом</h3>
-            <p data-i18n="capTwoBody">Живёт в меню и небольшом виджете, запускается по горячей клавише или клику.</p>
-          </article>
-          <article class="capability-card">
-            <span>03</span>
-            <h3 data-i18n="capThreeTitle">Помнить важное</h3>
-            <p data-i18n="capThreeBody">Находит записи, показывает последние изменения и открывает нужные файлы и ссылки.</p>
-          </article>
-          <article class="capability-card">
-            <span>04</span>
-            <h3 data-i18n="capFourTitle">Беречь ваши данные</h3>
-            <p data-i18n="capFourBody">Хранит основную информацию локально, защищает API и скрывает чувствительные данные в журналах.</p>
-          </article>
+      <section id="system" class="section" aria-labelledby="system-title">
+        <h2 id="system-title" data-i18n="systemTitle">Где хранятся данные</h2>
+        <div>
+          <p data-i18n="local">Вася хранит заметки и историю на компьютере. Там же он распознаёт речь и обрабатывает запросы с помощью Ollama.</p>
+          <p data-i18n="services">По желанию можно подключить Google Календарь, Notion, GitHub и Obsidian. Для других приложений есть локальный API.</p>
         </div>
       </section>
 
-      <section id="system" class="section dark-section compact" aria-labelledby="system-title">
-        <div class="section-head">
-          <p class="section-label" data-i18n="systemLabel">Как устроен</p>
-          <h2 id="system-title" data-i18n="systemTitle">Вася разложит всё по полочкам</h2>
-          <p data-i18n="systemBody">Вася отдельно принимает команду, понимает её, выбирает действие, обращается к нужному сервису и возвращает результат.</p>
+      <section id="launch" class="section" aria-labelledby="launch-title">
+        <div>
+          <h2 id="launch-title" data-i18n="launchTitle">Установка на macOS</h2>
+          <p data-i18n="requirements">Установите Git, Python 3.11 или новее и Ollama. Для голосовых команд понадобится микрофон.</p>
+          <p data-i18n="launchBody">Выполните команды в Терминале по порядку. Если проверка покажет ошибку, исправьте её перед запуском последней команды.</p>
         </div>
-
-        <div class="system-row">
-          <div><span data-i18n="sysOneLabel">Команда</span><strong data-i18n="sysOneValue">голос<br />или текст</strong></div>
-          <div><span data-i18n="sysTwoLabel">Понимание</span><strong data-i18n="sysTwoValue">что вы<br />хотите</strong></div>
-          <div><span data-i18n="sysThreeLabel">Действие</span><strong data-i18n="sysThreeValue">задача<br />встреча<br />заметка</strong></div>
-          <div><span data-i18n="sysFourLabel">Сервисы</span><strong data-i18n="sysFourValue">память<br />интеграции</strong></div>
-          <div><span data-i18n="sysFiveLabel">Ответ</span><strong data-i18n="sysFiveValue">голос<br />приложение<br />API</strong></div>
-        </div>
-      </section>
-
-      <section id="launch" class="section launch-section" aria-labelledby="launch-title">
-        <div class="launch-copy">
-          <p class="section-label" data-i18n="launchLabel">Как запустить</p>
-          <h2 id="launch-title" data-i18n="launchTitle">Пара шагов, и Вася ответит на все вопросы</h2>
-          <p data-i18n="launchBody">Подготовьте окружение, проверьте зависимости и получите первый ответ. Скрипты подскажут, если чего-то не хватает.</p>
-          <div class="setup-steps" aria-label="Как запустить Васю локально" data-i18n-aria-label="setupStepsAria">
-            <article>
-              <span data-i18n="setupOneKicker">окружение</span>
-              <strong data-i18n="setupOneTitle">Подготовить проект</strong>
-              <p data-i18n="setupOneBody">Устанавливает зависимости и создаёт локальные файлы, не перезаписывая существующий `.env`.</p>
-            </article>
-            <article>
-              <span data-i18n="setupTwoKicker">проверка</span>
-              <strong data-i18n="setupTwoTitle">Убедиться, что всё готово</strong>
-              <p data-i18n="setupTwoBody">Проверяет Python, хранилище, модель, голос и подключённые сервисы.</p>
-            </article>
-            <article>
-              <span data-i18n="setupThreeKicker">запуск</span>
-              <strong data-i18n="setupThreeTitle">Познакомиться с Васей</strong>
-              <p data-i18n="setupThreeBody">Запускает помощника и показывает, как получить первый рабочий ответ.</p>
-            </article>
-          </div>
-        </div>
-
         <div class="terminal-block">
-          <button type="button" class="copy-button" data-copy-command data-i18n="copySetup">Скопировать команды</button>
-          <pre><code>git clone https://github.com/xelvhk/vasya_ai.git
+          <button type="button" class="copy-button" aria-live="polite" data-copy-command data-i18n="copySetup">Скопировать команды</button>
+          <pre tabindex="0"><code>git clone https://github.com/<wbr>xelvhk/vasya_ai.git
 cd vasya_ai
 bash scripts/setup_mac.sh
 source .venv/bin/activate
@@ -304,7 +135,7 @@ python main.py</code></pre>
     </main>
 
     <footer class="site-footer">
-      <p data-i18n="footerText">Vasya AI. Локальный голосовой помощник в активной разработке.</p>
+      <a href="https://github.com/xelvhk/vasya_ai">GitHub</a>
       <a href="#top" data-i18n="backToTop">Наверх</a>
     </footer>
 

@@ -5,74 +5,37 @@ const lofiToggle = document.querySelector("[data-lofi-toggle]");
 const lofiVolume = document.querySelector("[data-lofi-volume]");
 const lofiStatus = document.querySelector("[data-lofi-status]");
 const lofiModeButtons = document.querySelectorAll("[data-lofi-mode]");
-const setupCommand = `git clone https://github.com/xelvhk/vasya_ai.git
-cd vasya_ai
-bash scripts/setup_mac.sh
-source .venv/bin/activate
-ollama pull llama3
-python scripts/doctor.py
-python main.py`;
+const setupCommand = document.querySelector(".terminal-block code").textContent;
 
 const translations = {
   ru: {
     metaTitle: "Vasya AI: локальный голосовой помощник",
-    metaDescription: "Vasya AI помогает голосом управлять задачами, встречами, заметками и памятью. Работает локально и оставляет данные под вашим контролем.",
+    metaDescription: "Вася распознаёт речь на компьютере, ведёт список задач, сохраняет заметки и ищет записи в локальной памяти.",
     brandHome: "Vasya AI: главная",
     skipToContent: "Перейти к содержанию",
     mainNav: "Основная навигация",
     languageSwitch: "Выбор языка",
-    navProduct: "О Васе",
-    navCapabilities: "Что умеет",
-    navSystem: "Как устроен",
-    navLaunch: "Как запустить",
-    navCta: "Запустить Васю",
-    navGithub: "GitHub",
-    heroBadge: "локальный голосовой помощник",
-    heroLede: "Скажите, что нужно сделать. Вася добавит встречу, сохранит заметку, найдёт нужное и ответит голосом.",
-    heroPrimary: "Запустить Васю",
-    heroGithub: "GitHub",
-    statsAria: "Коротко о Васе",
-    statOneLabel: "ОТ СЛОВ К ДЕЛУ",
-    statOneValue: "Слышит, понимает, выполняет, отвечает",
-    statTwoLabel: "РАБОТАЕТ ЛОКАЛЬНО",
-    statTwoValue: "Данные и память остаются у вас",
-    statThreeLabel: "МОЖНО РАСШИРЯТЬ",
-    statThreeValue: "Подключайте нужные сервисы через API",
-    trustAria: "Что есть у Васи",
-    trustVoice: "голосовые команды",
-    trustMemory: "локальная память",
-    trustDesktop: "приложение для компьютера",
-    proofLabel: "Что уже работает",
-    proofTitle: "Уже помогает в реальных задачах",
-    proofOneStatus: "работает",
-    proofOneTitle: "Слышит и отвечает",
-    proofOneBody: "Распознаёт речь, понимает просьбу, выполняет команду и отвечает голосом.",
-    proofTwoStatus: "готово",
-    proofTwoTitle: "Проверяет себя перед запуском",
-    proofTwoBody: "Заранее сообщает, всё ли готово: Python, модель, голос, хранилище и подключённые сервисы.",
-    proofThreeStatus: "развивается",
-    proofThreeTitle: "Помнит важное",
-    proofThreeBody: "Ищет по локальной памяти, показывает недавние записи и открывает найденные файлы и ссылки.",
-    proofFourStatus: "доступно",
-    proofFourTitle: "Готов к новым интерфейсам",
-    proofFourBody: "Через FastAPI к Васе можно подключать другие приложения, не меняя его основную логику.",
-    productLabel: "О Васе",
-    productTitle: "Не просто чат. Помощник, который умеет действовать",
-    productBody: "Попросите Васю создать задачу, добавить встречу, сохранить заметку или найти информацию. Для удаления и очистки памяти он попросит подтверждение.",
-    featureOneTitle: "Понимает голосовые команды",
-    featureOneBody: "Запускается по горячей клавише, распознаёт речь и отвечает голосом.",
-    featureTwoTitle: "Помнит контекст",
-    featureTwoBody: "Хранит заметки и историю локально, помогает быстро вернуться к нужной информации.",
-    featureThreeTitle: "Работает с вашими сервисами",
-    featureThreeBody: "Подключается к Obsidian, Notion, GitHub и календарю, сохраняя понятные границы между сервисами.",
-    showcaseLabel: "Пример",
-    showcaseTitle: "Попросите. Проверьте. Готово",
-    showcaseBody: "Вася показывает, что понял, какое действие выполнит и что сохранил в памяти.",
-    showcaseCta: "Что умеет Вася",
-    showcaseAria: "Пример того, как Вася выполняет команду",
+    lofiTitle: "Фоновая музыка",
+    navCapabilities: "Возможности",
+    navSystem: "Данные",
+    navLaunch: "Установка",
+    heroLede: "Голосовой помощник для компьютера. Попросите Васю записать задачу, найти заметку или прочитать план на день.",
+    heroPrimary: "Как установить на macOS",
+    capabilitiesTitle: "Что умеет Вася",
+    commands: "Нажмите горячую клавишу и скажите команду. Её можно и напечатать.",
+    task: "«Добавь задачу купить билеты»",
+    taskBody: "Вася добавит «Купить билеты» в список задач.",
+    brief: "«Что у меня сегодня?»",
+    briefBody: "В утренней сводке Вася перечислит встречи и задачи на день.",
+    memory: "«Найди заметки про поездку»",
+    memoryBody: "Вася поищет записи в локальной памяти и покажет совпадения.",
+    systemTitle: "Где хранятся данные",
+    local: "Вася хранит заметки и историю на компьютере. Там же он распознаёт речь и обрабатывает запросы с помощью Ollama.",
+    services: "По желанию можно подключить Google Календарь, Notion, GitHub и Obsidian. Для других приложений есть локальный API.",
+    launchTitle: "Установка на macOS",
+    requirements: "Установите Git, Python 3.11 или новее и Ollama. Для голосовых команд понадобится микрофон.",
+    launchBody: "Выполните команды в Терминале по порядку. Если проверка покажет ошибку, исправьте её перед запуском последней команды.",
     showcaseImageAlt: "Пиксельный помощник Вася работает за ноутбуком",
-    lofiEyebrow: "lo-fi режим",
-    lofiTitle: "Фокус с Васей",
     lofiVolumeLabel: "Громкость звука",
     lofiPlayLabel: "Включить звук для фокуса",
     lofiPauseLabel: "Поставить звук на паузу",
@@ -87,113 +50,39 @@ const translations = {
     lofiModePulse: "Пульс",
     lofiModeRain: "Дождь",
     lofiModeMix: "Микс",
-    sessionInputLabel: "Вы сказали",
-    sessionInput: "Добавь встречу с Сашей завтра в 18:00 и напомни за час.",
-    sessionRouteLabel: "Вася делает",
-    sessionRoute: "Создать встречу, поставить напоминание и сохранить запись.",
-    sessionReplyLabel: "Вася отвечает",
-    sessionReply: "Готово. Я добавил событие и поставил напоминание.",
-    capabilitiesLabel: "Что умеет",
-    capabilitiesTitle: "Вася помогает в повседневной работе",
-    capOneTitle: "Начать день собранно",
-    capOneBody: "Собирает утренний обзор, напоминает о делах и помогает не потерять задачи на день.",
-    capTwoTitle: "Всегда рядом",
-    capTwoBody: "Живёт в меню и небольшом виджете, запускается по горячей клавише или клику.",
-    capThreeTitle: "Помнить важное",
-    capThreeBody: "Находит записи, показывает последние изменения и открывает нужные файлы и ссылки.",
-    capFourTitle: "Беречь ваши данные",
-    capFourBody: "Хранит основную информацию локально, защищает API и скрывает чувствительные данные в журналах.",
-    systemLabel: "Как устроен",
-    systemTitle: "Вася разложит всё по полочкам",
-    systemBody: "Вася отдельно принимает команду, понимает её, выбирает действие, обращается к нужному сервису и возвращает результат.",
-    sysOneLabel: "Команда",
-    sysOneValue: "голос<br />или текст",
-    sysTwoLabel: "Понимание",
-    sysTwoValue: "что вы<br />хотите",
-    sysThreeLabel: "Действие",
-    sysThreeValue: "задача<br />встреча<br />заметка",
-    sysFourLabel: "Сервисы",
-    sysFourValue: "память<br />интеграции",
-    sysFiveLabel: "Ответ",
-    sysFiveValue: "голос<br />приложение<br />API",
-    launchLabel: "Как запустить",
-    launchTitle: "Пара шагов, и Вася ответит на все вопросы",
-    launchBody: "Подготовьте окружение, проверьте зависимости и получите первый ответ. Скрипты подскажут, если чего-то не хватает.",
-    setupStepsAria: "Как запустить Васю локально",
-    setupOneKicker: "окружение",
-    setupOneTitle: "Подготовить проект",
-    setupOneBody: "Устанавливает зависимости и создаёт локальные файлы, не перезаписывая существующий `.env`.",
-    setupTwoKicker: "проверка",
-    setupTwoTitle: "Убедиться, что всё готово",
-    setupTwoBody: "Проверяет Python, хранилище, модель, голос и подключённые сервисы.",
-    setupThreeKicker: "запуск",
-    setupThreeTitle: "Познакомиться с Васей",
-    setupThreeBody: "Запускает помощника и показывает, как получить первый рабочий ответ.",
     copySetup: "Скопировать команды",
     copied: "Скопировано",
     copyFallback: "Выделите команды",
-    footerText: "Vasya AI. Локальный голосовой помощник в активной разработке.",
     backToTop: "Наверх",
   },
   en: {
     metaTitle: "Vasya AI: your local voice assistant",
-    metaDescription: "Vasya AI helps manage tasks, meetings, notes, and memory by voice. It runs locally and keeps your data under your control.",
+    metaDescription: "Vasya recognizes speech on your computer, manages tasks, saves notes and searches local memory.",
     brandHome: "Vasya AI home",
     skipToContent: "Skip to content",
     mainNav: "Main navigation",
     languageSwitch: "Language selection",
-    navProduct: "Meet Vasya",
-    navCapabilities: "What he can do",
-    navSystem: "How it works",
-    navLaunch: "Get started",
-    navCta: "Run Vasya",
-    navGithub: "GitHub",
-    heroBadge: "local voice assistant",
-    heroLede: "Tell Vasya what you need. He can add a meeting, save a note, find context, and reply by voice.",
-    heroPrimary: "Run Vasya",
-    heroGithub: "GitHub",
-    statsAria: "Vasya at a glance",
-    statOneLabel: "FROM WORDS TO ACTION",
-    statOneValue: "Listens, understands, acts, and replies",
-    statTwoLabel: "RUNS LOCALLY",
-    statTwoValue: "Your data and memory stay with you",
-    statThreeLabel: "READY TO GROW",
-    statThreeValue: "Connect the services you need through the API",
-    trustAria: "What Vasya includes",
-    trustVoice: "voice commands",
-    trustMemory: "local memory",
-    trustDesktop: "desktop app",
-    proofLabel: "What works today",
-    proofTitle: "Already useful for real work",
-    proofOneStatus: "working",
-    proofOneTitle: "Listens and replies",
-    proofOneBody: "Recognizes speech, understands the request, runs the command, and replies by voice.",
-    proofTwoStatus: "ready",
-    proofTwoTitle: "Checks itself before startup",
-    proofTwoBody: "Reports whether Python, the model, voice, local files, and connected services are ready.",
-    proofThreeStatus: "growing",
-    proofThreeTitle: "Remembers what matters",
-    proofThreeBody: "Searches local memory, shows recent entries, and opens the files and links it finds.",
-    proofFourStatus: "available",
-    proofFourTitle: "Ready for new interfaces",
-    proofFourBody: "FastAPI lets other apps connect to Vasya without changing the assistant core.",
-    productLabel: "Meet Vasya",
-    productTitle: "More than chat. An assistant that can take action",
-    productBody: "Ask Vasya to create a task, add a meeting, save a note, or find information. Deleting data and clearing memory require confirmation.",
-    featureOneTitle: "Understands voice commands",
-    featureOneBody: "Starts from a keyboard shortcut, recognizes speech, and replies by voice.",
-    featureTwoTitle: "Remembers the context",
-    featureTwoBody: "Keeps notes and history locally, so useful information is easy to find again.",
-    featureThreeTitle: "Works with your services",
-    featureThreeBody: "Connects to Obsidian, Notion, GitHub, and your calendar while keeping each service separate.",
-    showcaseLabel: "Example",
-    showcaseTitle: "Ask. Check. Done",
-    showcaseBody: "Vasya shows what he understood, what action he will take, and what he saved to memory.",
-    showcaseCta: "What Vasya can do",
-    showcaseAria: "Example of Vasya completing a command",
+    lofiTitle: "Background music",
+    navCapabilities: "Features",
+    navSystem: "Data",
+    navLaunch: "Setup",
+    heroLede: "A desktop voice assistant. Ask Vasya to add a task, find a note or read out your plans for the day.",
+    heroPrimary: "Set up on macOS",
+    capabilitiesTitle: "What Vasya can do",
+    commands: "Press the hotkey and speak a command, or type it instead.",
+    task: "“Add a task to buy tickets”",
+    taskBody: "Vasya adds “Buy tickets” to your task list.",
+    brief: "“What’s on my schedule today?”",
+    briefBody: "The morning briefing covers today’s meetings and tasks.",
+    memory: "“Find my notes about the trip”",
+    memoryBody: "Vasya searches local memory and shows matching notes.",
+    systemTitle: "Where your data lives",
+    local: "Vasya stores notes and history on your computer. Speech recognition runs locally, and Ollama processes requests on the same machine.",
+    services: "You can connect Google Calendar, Notion, GitHub and Obsidian. Other apps can use the local API.",
+    launchTitle: "Set up on macOS",
+    requirements: "Install Git, Python 3.11 or later and Ollama. Voice commands require a microphone.",
+    launchBody: "Run the commands in Terminal in order. If the check reports an error, fix it before running the last command.",
     showcaseImageAlt: "Pixel-art assistant Vasya working at a laptop",
-    lofiEyebrow: "lo-fi mode",
-    lofiTitle: "Focus with Vasya",
     lofiVolumeLabel: "Sound volume",
     lofiPlayLabel: "Play a focus sound",
     lofiPauseLabel: "Pause the sound",
@@ -208,52 +97,9 @@ const translations = {
     lofiModePulse: "Pulse",
     lofiModeRain: "Rain",
     lofiModeMix: "Mix",
-    sessionInputLabel: "You said",
-    sessionInput: "Add a meeting with Sasha tomorrow at 18:00 and remind me one hour before.",
-    sessionRouteLabel: "Vasya does",
-    sessionRoute: "Create the meeting, set a reminder, and save a note.",
-    sessionReplyLabel: "Vasya replies",
-    sessionReply: "Done. I added the event and set the reminder.",
-    capabilitiesLabel: "What he can do",
-    capabilitiesTitle: "Vasya helps with everyday work",
-    capOneTitle: "Start the day prepared",
-    capOneBody: "Builds a morning brief, reminds you what matters, and keeps the day’s tasks in view.",
-    capTwoTitle: "Always close at hand",
-    capTwoBody: "Lives in the system menu and a small widget, ready from a keyboard shortcut or a click.",
-    capThreeTitle: "Remember what matters",
-    capThreeBody: "Finds notes, shows recent changes, and opens the files and links you need.",
-    capFourTitle: "Keep your data safer",
-    capFourBody: "Stores core information locally, protects the API, and removes sensitive details from logs.",
-    systemLabel: "How it works",
-    systemTitle: "Vasya keeps everything organized",
-    systemBody: "Vasya receives the command, understands it, chooses an action, calls the right service, and returns the result.",
-    sysOneLabel: "Command",
-    sysOneValue: "voice<br />or text",
-    sysTwoLabel: "Understanding",
-    sysTwoValue: "what you<br />need",
-    sysThreeLabel: "Action",
-    sysThreeValue: "task<br />meeting<br />note",
-    sysFourLabel: "Services",
-    sysFourValue: "memory<br />integrations",
-    sysFiveLabel: "Reply",
-    sysFiveValue: "voice<br />app<br />API",
-    launchLabel: "Get started",
-    launchTitle: "A couple of steps and Vasya is ready to answer your questions",
-    launchBody: "Prepare the environment, check the dependencies, and get the first reply. The scripts explain what is missing.",
-    setupStepsAria: "How to run Vasya locally",
-    setupOneKicker: "environment",
-    setupOneTitle: "Prepare the project",
-    setupOneBody: "Installs dependencies and creates local files without overwriting an existing `.env`.",
-    setupTwoKicker: "check",
-    setupTwoTitle: "Make sure everything is ready",
-    setupTwoBody: "Checks Python, local files, the model, voice, and connected services.",
-    setupThreeKicker: "start",
-    setupThreeTitle: "Meet Vasya",
-    setupThreeBody: "Starts the assistant and shows how to get the first working reply.",
     copySetup: "Copy commands",
     copied: "Copied",
     copyFallback: "Select the commands",
-    footerText: "Vasya AI. A local voice assistant, actively being built.",
     backToTop: "Back to top",
   },
 };
@@ -271,14 +117,6 @@ function preferredLanguage() {
   if (saved) return saved;
 
   return navigator.language?.toLowerCase().startsWith("ru") ? "ru" : "en";
-}
-
-function setText(element, value) {
-  if (value.includes("<br")) {
-    element.innerHTML = value;
-    return;
-  }
-  element.textContent = value;
 }
 
 function syncLanguageUrl(language) {
@@ -556,7 +394,7 @@ function updateLofiUI(dictionary = translations[activeLanguage]) {
   const playbackSceneLabel = dictionary[currentPlaybackScene().labelKey];
   const sceneLabel =
     activeLofiMode === "mix"
-      ? `${selectedSceneLabel} · ${playbackSceneLabel}`
+      ? `${selectedSceneLabel} (${playbackSceneLabel})`
       : selectedSceneLabel;
 
   lofiPlayer.classList.toggle("is-playing", isLofiPlaying);
@@ -566,7 +404,6 @@ function updateLofiUI(dictionary = translations[activeLanguage]) {
   lofiToggle.disabled = !supported || isLofiLoading;
   lofiModeButtons.forEach((button) => {
     const isActive = button.dataset.lofiMode === activeLofiMode;
-    button.classList.toggle("is-active", isActive);
     button.setAttribute("aria-pressed", String(isActive));
     button.disabled = isLofiLoading;
   });
@@ -580,7 +417,7 @@ function updateLofiUI(dictionary = translations[activeLanguage]) {
   } else if (isLofiPlaying) {
     lofiStatus.textContent = `${dictionary.lofiPlaying}: ${sceneLabel}`;
   } else {
-    lofiStatus.textContent = `${dictionary.lofiStopped} · ${sceneLabel}`;
+    lofiStatus.textContent = dictionary.lofiStopped;
   }
 }
 
@@ -716,7 +553,7 @@ function applyLanguage(language, { updateUrl = false } = {}) {
 
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     const key = element.dataset.i18n;
-    if (dictionary[key]) setText(element, dictionary[key]);
+    if (dictionary[key]) element.textContent = dictionary[key];
   });
 
   document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
@@ -731,7 +568,6 @@ function applyLanguage(language, { updateUrl = false } = {}) {
 
   languageButtons.forEach((button) => {
     const isActive = button.dataset.languageOption === language;
-    button.classList.toggle("is-active", isActive);
     button.setAttribute("aria-pressed", String(isActive));
   });
 
