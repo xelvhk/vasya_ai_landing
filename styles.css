@@ -120,7 +120,16 @@ h2 + p { margin-top: 24px; }
 p + p { margin-top: 16px; }
 dt { margin-top: 32px; font-weight: 500; font-size: 1.17em; }
 dd { margin-top: 4px; }
-#system { background: #ecebe6; }
+.beta-downloads, .beta-links {
+  display: flex;
+  gap: 0 20px;
+  flex-wrap: wrap;
+}
+.beta-downloads a, .beta-links a { padding-block: 10px; }
+.beta-downloads { font-weight: 500; }
+.beta-links { font-size: 15px; }
+#launch p { margin-block: 12px; }
+#system, .source { background: #ecebe6; }
 
 .showcase-art {
   display: block;
